@@ -1,0 +1,7 @@
+#env do projeto para nao subir para o git
+
+.env
+
+## Environment variables for the project. Do not commit this file to version control.
+
+node_modules
