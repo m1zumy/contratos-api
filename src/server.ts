@@ -1,17 +1,28 @@
-import "dotenv/config"
-import fastify = require("fastify");
-import  { supabase } from "./plugins/supabase";
+require("dotenv").config();
+const fastify = require("fastify");
+const { supabase } = require("./plugins/supabase");
+const { getContratos } = require ("./repositories/contratos.repository");
+const { listarContratos } = require ("./services/contratos.service");
 
 
 const app = fastify({ logger: true})
-app.get('/teste', async (request, reply) => {
-    const { data, error } = await supabase.from ('Contratos').select('*').limit(5)
-    if (error) {
-        reply.status(500).send({ error: error.message })
-    } else {
-        reply.send(data)
+app.get('/teste', async (request: any, reply: any) => {
+    try {
+        const contratos = await getContratos();
+        reply.send(contratos);
+    } catch (error) {
+        reply.status(500).send({ error: "Erro ao buscar contratos:"})
     }
 })
+
+app.get('/contratos', async (request: any, reply: any) => {
+    try {
+        const contratos = await listarContratos();
+        reply.send(contratos);
+    } catch (error) {
+        reply.status(500).send({ error: "Erro ao buscar contratos:" });
+    }
+});
 
 async function start() {
     try {
@@ -22,3 +33,5 @@ async function start() {
     }
     }
     start();
+
+

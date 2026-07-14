@@ -1,3 +1,5 @@
+
+const { supabase } = require("../plugins/supabase");
 async function getContratos() {
 
     const { data, error } = await supabase.from('Contratos').select('*');
@@ -9,4 +11,4 @@ async function getContratos() {
     }
 }
 
-export { getContratos };
+module.exports = { getContratos };
